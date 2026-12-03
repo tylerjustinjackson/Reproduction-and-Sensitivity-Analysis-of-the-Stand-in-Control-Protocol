@@ -35,11 +35,13 @@ class DropTailQueue:
     area_bytes_sec: float = 0.0
     last_update_time: float = 0.0
 
+    # every time packets enter or leave
     def update_area(self, now: float) -> None:
         if now > self.last_update_time:
             self.area_bytes_sec += self.bytes_in_queue * (now - self.last_update_time)
             self.last_update_time = now
 
+    # Models a FIFO buffer with a byte ceiling
     def enqueue(self, size_bytes: float, now: float) -> bool:
         self.update_area(now)
         if self.bytes_in_queue + size_bytes <= self.capacity_bytes + 1e-9:
