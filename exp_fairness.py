@@ -1,4 +1,5 @@
-from metrics import jains_fairness_index
+# test 2
+# from metrics import jains_fairness_index
 from sim_core import Sender, Simulation
 
 
